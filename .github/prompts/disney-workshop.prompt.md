@@ -1,0 +1,1 @@
+@workspace Given #file movieController.ts and the tests, identify code smells or duplication and propose concrete refactors that improve readability and maintainability without changing behavior.
