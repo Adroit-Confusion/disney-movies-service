@@ -1,166 +1,73 @@
 # Disney Movies Service
 
-A full-stack REST API application for managing Disney movies built with TypeScript, Express, React, and Vite.
+A full-stack application for managing a collection of Disney movies. The backend is a Node.js + TypeScript + Express REST API, and the frontend is a modern React + Vite single-page app. The project demonstrates secure, maintainable, and testable design, following OWASP Top 10 and Twelve-Factor App principles.
 
-## 📦 Project Structure
+---
 
-```
-disney-movies-service/
-├── src/                    # Backend - Express.js API
-│   ├── controllers/        # Request handlers (MovieController)
-│   ├── routes/            # Route definitions (/api/movies)
-│   ├── models/            # TypeScript interfaces (Movie, DTOs)
-│   └── index.ts           # Express application entry point
-├── frontend/              # Frontend - React + Vite
-│   ├── src/
-│   │   ├── api/           # API client (movieApi)
-│   │   ├── components/    # React components (App, MovieForm, MovieList)
-│   │   └── styles/        # CSS stylesheets
-│   ├── index.html
-│   ├── vite.config.ts
-│   └── package.json
-├── package.json           # Backend dependencies
-├── tsconfig.json          # Backend TypeScript config
-├── jest.config.js         # Jest testing configuration
-└── README.md             # This file
-```
+## Quick Start
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 16+
-- npm
-
-### Backend Setup
-
+### Backend (API)
 ```bash
-# Install dependencies
+cd disney-movies-service
 npm install
-
-# Development - starts on http://localhost:3000
-npm run dev
-
-# Build
-npm run build
-
-# Run production build
-npm start
-
-# Run tests (10 passing tests)
-npm test
+npm run dev         # Start backend in development mode
+npm test            # Run backend tests
 ```
+The API will be available at `http://localhost:3000` by default.
 
-### Frontend Setup
-
+### Frontend (React)
 ```bash
-cd frontend
-
-# Install dependencies
+cd disney-movies-service/frontend
 npm install
+npm run dev         # Start frontend in development mode
+npm test            # Run frontend tests
+```
+The app will be available at `http://localhost:5173` by default.
 
-# Development - starts on http://localhost:5173
-npm run dev
+---
 
-# Build
-npm run build
+## API Endpoints
+
+### Get all movies
+```bash
+curl http://localhost:3000/api/movies
 ```
 
-### Running Both Services Together
-
-**Terminal 1 - Backend:**
+### Get a movie by ID
 ```bash
-npm run dev
-# API running at http://localhost:3000
+curl http://localhost:3000/api/movies/<id>
 ```
 
-**Terminal 2 - Frontend:**
+### Create a new movie
 ```bash
-cd frontend
-npm run dev
-# UI running at http://localhost:5173
-```
-
-Visit `http://localhost:5173` in your browser to see the application.
-
-## 📋 API Endpoints
-
-All endpoints are prefixed with `/api/movies`:
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/` | Get all movies |
-| GET | `/:id` | Get a specific movie |
-| POST | `/` | Create a new movie |
-| PUT | `/:id` | Update a movie |
-| DELETE | `/:id` | Delete a movie |
-
-### Example Request
-
-```bash
-# Create a movie
 curl -X POST http://localhost:3000/api/movies \
   -H "Content-Type: application/json" \
-  -d '{
-    "title": "The Lion King",
-    "releaseYear": 1994,
-    "director": "Roger Allers",
-    "genre": ["Animation", "Family", "Drama"],
-    "rating": 8.5
-  }'
+  -d '{"title":"The Lion King","releaseYear":1994,"director":"Roger Allers","genre":["Animation","Adventure"],"rating":9.0}'
 ```
 
-## 🎨 Frontend Features
-
-- **Movie List**: Display all movies in a responsive grid
-- **Add Movie**: Form to create new movies with validation
-- **Delete Movie**: Remove movies with confirmation dialog
-- **Loading States**: User-friendly loading and error handling
-- **Responsive Design**: Works on desktop and mobile devices
-- **Beautiful UI**: Gradient backgrounds and smooth animations
-
-## 🧪 Testing
-
-Backend unit tests (10 tests):
-
+### Update a movie
 ```bash
-npm test
+curl -X PUT http://localhost:3000/api/movies/<id> \
+  -H "Content-Type: application/json" \
+  -d '{"rating":8.5}'
 ```
 
-Tests cover:
-- Getting all movies
-- Getting movies by ID
-- Creating movies
-- Updating movies
-- Deleting movies
-
-## 📝 Movie Data Model
-
-```typescript
-interface Movie {
-  id: string
-  title: string
-  releaseYear: number
-  director: string
-  genre: string[]
-  rating: number  // 0-10
-}
+### Delete a movie
+```bash
+curl -X DELETE http://localhost:3000/api/movies/<id>
 ```
 
-## 🛠 Tech Stack
+---
 
-### Backend
-- **Express.js** - Web framework
-- **TypeScript** - Type safety
-- **Jest** - Testing framework
-- **CORS** - Cross-origin requests
+## Security & Design
 
-### Frontend
-- **React 18** - UI library
-- **TypeScript** - Type safety
-- **Vite** - Build tool & dev server
-- **CSS3** - Styling with gradients
+- **OWASP Top 10:** Input validation, secure HTTP headers (helmet), and authentication middleware are implemented to mitigate common web vulnerabilities.
+- **Twelve-Factor App:** Configuration is managed via environment variables, codebase is cleanly separated, and dependencies are explicit.
+- **Testing:** All business logic is covered by Jest unit tests, including edge cases and validation errors.
+- **Frontend:** Uses functional React components, React Query for data fetching, and follows modern best practices for maintainability and security.
 
-## 📄 License
+---
 
-ISC
+## License
+
+MIT
